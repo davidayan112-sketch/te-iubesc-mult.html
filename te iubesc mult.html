@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 6 Months ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background: radial-gradient(circle at top, #33001b 0%, #000000 70%);
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial, sans-serif;
+}
+
+/* STELE */
+body::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background-image: radial-gradient(white 1px, transparent 1px);
+    background-size:40px 40px;
+    opacity:0.15;
+    animation:stars 20s linear infinite;
+}
+
+@keyframes stars{
+    from{transform:translateY(0);}
+    to{transform:translateY(-40px);}
+}
+
+/* CONTAINER */
+.container{
+    position:relative;
+    width:1000px;
+    height:1000px;
+}
+
+/* INIMA TEXT */
+.word{
+    position:absolute;
+    color:#ff4d88;
+    font-size:18px;
+    font-weight:bold;
+    white-space:nowrap;
+    opacity:0;
+    animation:appear 0.8s forwards;
+    text-shadow:
+        0 0 5px #ff4d88,
+        0 0 10px #ff4d88,
+        0 0 25px #ff1a66;
+    z-index:1;
+}
+
+@keyframes appear{
+    from{
+        opacity:0;
+        transform:translateX(120px) scale(0.4);
+    }
+    to{
+        opacity:1;
+        transform:translateX(0px) scale(1);
+    }
+}
+
+/* TEXT CENTRAL - FIXAT 100% VIZIBIL */
+.center-text{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    text-align:center;
+    z-index:99999;
+}
+
+.center-text h1{
+    color:white;
+    font-size:70px;
+    margin-bottom:15px;
+    text-shadow:
+        0 0 10px #ff4d88,
+        0 0 20px #ff4d88,
+        0 0 50px #ff1a66;
+}
+
+.center-text p{
+    color:#ffd6e7;
+    font-size:30px;
+    font-weight:bold;
+    text-shadow:
+        0 0 10px #ff4d88,
+        0 0 20px #ff1a66;
+}
+
+/* POZE - SIGUR DEASUPRA INIMII */
+.photo{
+    position:absolute;
+    width:230px;
+    height:230px;
+    border-radius:30px;
+    overflow:hidden;
+    border:5px solid #ff4d88;
+    box-shadow:
+        0 0 20px #ff4d88,
+        0 0 40px #ff1a66;
+    animation:float 5s ease-in-out infinite;
+    transition:0.4s;
+    z-index:50;
+}
+
+.photo:hover{
+    transform:scale(1.08);
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* POZITII CORECTE */
+.photo1{
+    top:40px;
+    left:40px;
+}
+
+.photo2{
+    top:40px;
+    right:40px;
+}
+
+.photo3{
+    bottom:40px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+/* FLOAT */
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+    100%{transform:translateY(0);}
+}
+
+/* INIMI MICI */
+.heart{
+    position:absolute;
+    color:#ff4d88;
+    font-size:25px;
+    animation:rise 6s linear infinite;
+    opacity:0.7;
+    z-index:0;
+}
+
+@keyframes rise{
+    from{
+        transform:translateY(100vh) scale(0.5);
+        opacity:0;
+    }
+    20%{opacity:1;}
+    to{
+        transform:translateY(-120vh) scale(1.5);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="heartContainer">
+
+    <!-- POZE -->
+    <div class="photo photo1">
+        <img src="poza1.jpg">
+    </div>
+
+    <div class="photo photo2">
+        <img src="poza2.jpg">
+    </div>
+
+    <div class="photo photo3">
+        <img src="poza3.jpg">
+    </div>
+
+    <!-- TEXT CENTRAL -->
+    <div class="center-text">
+        <h1>Happy 6 Months ❤️</h1>
+        <p>te iubesc enorm si nesfarsit bebitza mea</p>
+    </div>
+
+</div>
+
+<script>
+
+const container = document.getElementById("heartContainer");
+
+const text = "te iubesc bubulina mea";
+
+let points = [];
+
+/* INIMA */
+for(let t = 0; t < Math.PI * 2; t += 0.045){
+
+    let x = 16 * Math.pow(Math.sin(t),3);
+    let y =
+        13 * Math.cos(t)
+        - 5 * Math.cos(2*t)
+        - 2 * Math.cos(3*t)
+        - Math.cos(4*t);
+
+    points.push({x,y});
+}
+
+points.sort((a,b) => b.x - a.x);
+
+points.forEach((point,index)=>{
+
+    const span = document.createElement("span");
+    span.className = "word";
+    span.innerText = text;
+
+    let posX = point.x * 22 + 500;
+    let posY = -point.y * 22 + 470;
+
+    span.style.left = `${posX}px`;
+    span.style.top = `${posY}px`;
+
+    span.style.animationDelay = `${index * 0.03}s`;
+
+    container.appendChild(span);
+});
+
+/* INIMI ANIMATE */
+for(let i=0;i<25;i++){
+
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (Math.random()*3 + 4) + "s";
+    heart.style.fontSize = (Math.random()*20 + 15) + "px";
+    heart.style.animationDelay = Math.random()*5 + "s";
+
+    document.body.appendChild(heart);
+}
+
+</script>
+
+</body>
+</html>
